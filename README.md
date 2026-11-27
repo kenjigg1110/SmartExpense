@@ -437,3 +437,10 @@ Se despliegan **dos servicios**: el backend como *Web Service* y el frontend com
 - **¿Cambiar colores?** Variables CSS al inicio de `frontend/src/assets/main.css`.
 - **¿Cambiar categorías?** Solo en `backend/constants/categories.js` (y opcionalmente su color en `frontend/src/utils/categoryColors.js`).
 - Usen ramas (`git checkout -b feature/nombre`) y *pull requests* para no pisarse el trabajo.
+
+## Equipo de desarrollo
+
+SmartExpense fue desarrollado como un proyecto en equipo por:
+
+- **Kenji Shaday Pérez Kosonoy**
+- **Abel Eduardo Solis Lopez**
