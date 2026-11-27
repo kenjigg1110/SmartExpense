@@ -444,3 +444,21 @@ SmartExpense fue desarrollado como un proyecto en equipo por:
 
 - **Kenji Shaday Pérez Kosonoy**
 - **Abel Eduardo Solis Lopez**
+
+
+
+---
+
+## Capturas de pantalla
+
+### Inicio de sesión
+![Inicio de sesión de SmartExpense](docs/login.png)
+
+### Dashboard principal
+![Dashboard principal de SmartExpense](docs/dashboard.png)
+
+### Gestión de transacciones
+![Gestión de transacciones de SmartExpense](docs/transacciones.png)
+
+### Análisis financiero con IA
+![Análisis financiero con IA de SmartExpense](docs/analisis-ia.png)
