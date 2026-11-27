@@ -72,13 +72,13 @@ async function seed() {
     }));
 
   await Transaction.insertMany(docs);
-  console.log(`🌱 Datos de demostración listos: ${docs.length} movimientos.`);
+  console.log(`[OK] Datos de demostración listos: ${docs.length} movimientos.`);
   console.log(`   Inicia sesión con ${DEMO_EMAIL} / ${DEMO_PASSWORD}`);
 }
 
 seed()
   .catch((err) => {
-    console.error('❌ Error al crear datos demo:', err);
+    console.error('[ERROR] Error al crear datos demo:', err);
     process.exitCode = 1;
   })
   .finally(() => mongoose.disconnect());

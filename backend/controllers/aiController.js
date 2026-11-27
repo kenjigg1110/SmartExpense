@@ -21,7 +21,7 @@ export async function classify(req, res) {
       const category = await classifyExpense(description);
       return res.json({ category, source: 'ia' });
     } catch (err) {
-      console.warn('⚠️  Clasificación con Gemini falló, se usan reglas locales:', err.message);
+      console.warn('[AVISO] Clasificación con Gemini falló, se usan reglas locales:', err.message);
     }
   }
 
@@ -101,7 +101,7 @@ export async function analyze(req, res) {
     const raw = await analyzeFinances(financialSummary);
     res.json({ ...baseResponse, analysis: normalizeAnalysis(raw, byCategory) });
   } catch (err) {
-    console.error('⚠️  Análisis con Gemini falló:', err.message);
+    console.error('[AVISO] Análisis con Gemini falló:', err.message);
     res.json({
       ...baseResponse,
       analysis: null,

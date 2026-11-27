@@ -37,7 +37,7 @@ export function errorHandler(err, _req, res, _next) {
   }
 
   if (status >= 500) {
-    console.error('💥 Error no controlado:', err);
+    console.error('[ERROR] Error no controlado:', err);
     if (env.nodeEnv !== 'production' && err?.message) message = err.message;
   }
 

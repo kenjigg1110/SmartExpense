@@ -51,10 +51,10 @@ Muchas personas no llevan control de sus ingresos y gastos, no saben en qué se 
 
 ```
 ┌──────────────────────┐   HTTP + JSON   ┌───────────────────────────┐        ┌──────────────┐
-│  Frontend (Vue 3)    │ ──────────────▶ │  Backend (Express)        │ ─────▶ │ MongoDB Atlas│
+│  Frontend (Vue 3)    │ ──────────────► │  Backend (Express)        │ ─────► │ MongoDB Atlas│
 │  - Vistas y gráficas │  Authorization: │  - Rutas / controladores  │        └──────────────┘
 │  - Guarda el JWT     │  Bearer <JWT>   │  - Validación y cálculos  │
-│  - SIN claves        │ ◀────────────── │  - GEMINI_API_KEY (.env)  │ ─────▶ ┌──────────────┐
+│  - SIN claves        │ ◄────────────── │  - GEMINI_API_KEY (.env)  │ ─────► ┌──────────────┐
 └──────────────────────┘                 └───────────────────────────┘        │ Google Gemini│
                                                                                └──────────────┘
 ```
@@ -220,8 +220,8 @@ npm start
 Debes ver:
 
 ```
-✅ MongoDB conectado: ...
-🚀 SmartExpense API escuchando en http://localhost:4000
+[OK] MongoDB conectado: ...
+[OK] SmartExpense API escuchando en http://localhost:4000
 ```
 
 ### Paso 2: Frontend (en otra terminal)
@@ -278,24 +278,24 @@ Notas:
 
 ## 9. Endpoints de la API
 
-Base: `http://localhost:4000/api`. Las rutas marcadas con 🔒 requieren el encabezado `Authorization: Bearer <token>`.
+Base: `http://localhost:4000/api`. Las rutas marcadas como **(privada)** requieren el encabezado `Authorization: Bearer <token>`.
 
 | Método | Ruta | Descripción |
 |---|---|---|
 | GET | `/health` | Estado de la API, la base de datos y la IA |
 | POST | `/auth/register` | `{ name, email, password }` → `{ token, user }` |
 | POST | `/auth/login` | `{ email, password }` → `{ token, user }` |
-| GET 🔒 | `/auth/me` | Datos del usuario actual |
-| PUT 🔒 | `/auth/me` | `{ name }` actualiza el perfil |
-| GET 🔒 | `/transactions/categories` | Categorías por tipo |
-| GET 🔒 | `/transactions` | Lista paginada. Filtros: `type`, `category`, `startDate`, `endDate` (AAAA-MM-DD), `page`, `limit`. Incluye `totals` del filtro |
-| GET 🔒 | `/transactions/:id` | Un movimiento propio |
-| POST 🔒 | `/transactions` | `{ description, amount, type, category, date }` |
-| PUT 🔒 | `/transactions/:id` | Mismo cuerpo que POST |
-| DELETE 🔒 | `/transactions/:id` | Elimina (204) |
-| GET 🔒 | `/dashboard/summary?month=AAAA-MM` | Totales, gastos por categoría, tendencia de 6 meses y recientes |
-| POST 🔒 | `/ai/classify` | `{ description }` → `{ category, source: "ia" \| "reglas" }` |
-| POST 🔒 | `/ai/analysis` | `{ months: 1 \| 3 \| 6 }` → `{ period, stats, analysis \| null, message? }` |
+| GET (privada) | `/auth/me` | Datos del usuario actual |
+| PUT (privada) | `/auth/me` | `{ name }` actualiza el perfil |
+| GET (privada) | `/transactions/categories` | Categorías por tipo |
+| GET (privada) | `/transactions` | Lista paginada. Filtros: `type`, `category`, `startDate`, `endDate` (AAAA-MM-DD), `page`, `limit`. Incluye `totals` del filtro |
+| GET (privada) | `/transactions/:id` | Un movimiento propio |
+| POST (privada) | `/transactions` | `{ description, amount, type, category, date }` |
+| PUT (privada) | `/transactions/:id` | Mismo cuerpo que POST |
+| DELETE (privada) | `/transactions/:id` | Elimina (204) |
+| GET (privada) | `/dashboard/summary?month=AAAA-MM` | Totales, gastos por categoría, tendencia de 6 meses y recientes |
+| POST (privada) | `/ai/classify` | `{ description }` → `{ category, source: "ia" \| "reglas" }` |
+| POST (privada) | `/ai/analysis` | `{ months: 1 \| 3 \| 6 }` → `{ period, stats, analysis \| null, message? }` |
 
 Formato de errores: `{ "message": "...", "details": { "campo": "mensaje" } }`.
 
@@ -316,7 +316,7 @@ Ejemplo de respuesta de `analysis`:
 
 Con backend y frontend corriendo:
 
-### Módulo 1: conexión backend ↔ MongoDB
+### Módulo 1: conexión backend con MongoDB
 - Abre <http://localhost:4000/api/health> → `"status": "ok", "database": "conectada"`.
 - Si falla: revisa `MONGODB_URI`, usuario/contraseña de Atlas y *Network Access*.
 
@@ -332,7 +332,7 @@ Con backend y frontend corriendo:
 1. *Agregar movimiento* → registra un **ingreso** (ej. “Pago de nómina”, 10000, Salario).
 2. Registra un **gasto** “Comida en McDonald’s”: al salir del campo descripción se sugiere **Alimentación**.
 3. En *Mis movimientos*: prueba los filtros por tipo, categoría y fechas; los totales de arriba cambian con el filtro.
-4. Edita un movimiento (ícono ✏️) y elimínalo (ícono 🗑️, pide confirmación).
+4. Edita un movimiento (botón *Editar*, ícono de lápiz) y elimínalo (botón *Eliminar*, ícono de papelera; pide confirmación).
 5. **Aislamiento:** crea un segundo usuario en otra ventana privada; no debe ver los movimientos del primero.
 
 ### Módulo 4: dashboard
@@ -344,7 +344,7 @@ Con backend y frontend corriendo:
 ### Módulo 5: IA
 - **Sin API key:** la sugerencia de categoría dice “Sugerida por reglas locales” y *Análisis con IA* muestra un aviso, pero las estadísticas siguen visibles.
 - **Con API key:** la sugerencia dice “Categoría sugerida por IA”. En *Análisis con IA* → *Analizar mis gastos* aparecen resumen, categorías principales, hábitos, gastos reducibles, recomendaciones y consejos.
-- **Prueba de fallo:** pon una clave inválida en `GEMINI_API_KEY`, reinicia y verifica que la app siga funcionando (la terminal muestra `⚠️ ... falló`).
+- **Prueba de fallo:** pon una clave inválida en `GEMINI_API_KEY`, reinicia y verifica que la app siga funcionando (la terminal muestra `[AVISO] ... falló`).
 
 ### Probar la API sin frontend (opcional)
 Con la extensión *Thunder Client* / Postman, o desde la terminal:
@@ -356,7 +356,7 @@ curl http://localhost:4000/api/dashboard/summary -H "Authorization: Bearer <TOKE
 
 ## 11. Funcionalidades implementadas y pendientes
 
-### ✅ Implementadas (versión 1.0)
+### Implementadas (versión 1.0)
 - Registro, inicio y cierre de sesión con JWT y bcrypt.
 - Rutas privadas protegidas en backend y frontend; expiración de sesión controlada.
 - Cada usuario solo puede ver, editar y eliminar sus propios movimientos.
@@ -372,7 +372,7 @@ curl http://localhost:4000/api/dashboard/summary -H "Authorization: Bearer <TOKE
 - No se permiten movimientos con fecha futura.
 - Pruebas automatizadas del backend con el ejecutor integrado de Node (`npm test` en `backend/`).
 
-### 🕒 Pendientes / ideas para siguientes entregas
+### Pendientes / ideas para siguientes entregas
 - Cambio de contraseña y recuperación por correo.
 - Presupuestos mensuales por categoría con alertas.
 - Exportar movimientos a CSV/PDF.

@@ -5,5 +5,5 @@ export async function connectDB() {
   mongoose.set('strictQuery', true);
   await mongoose.connect(env.mongoUri, { serverSelectionTimeoutMS: 10000 });
   const { host, name } = mongoose.connection;
-  console.log(`✅ MongoDB conectado: ${host}/${name}`);
+  console.log(`[OK] MongoDB conectado: ${host}/${name}`);
 }

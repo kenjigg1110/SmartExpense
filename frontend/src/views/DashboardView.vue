@@ -92,7 +92,7 @@ const trendOptions = {
 
 <template>
   <div class="page">
-    <PageHeader :title="`Hola${firstName ? ', ' + firstName : ''} 👋`" :subtitle="`Resumen de ${formatMonth(month)}`">
+    <PageHeader :title="`Hola${firstName ? ', ' + firstName : ''}`" :subtitle="`Resumen de ${formatMonth(month)}`">
       <label class="sr-only" for="month">Mes</label>
       <input id="month" v-model="month" class="input month-input" type="month" />
       <RouterLink to="/movimientos/nuevo" class="btn btn-primary">

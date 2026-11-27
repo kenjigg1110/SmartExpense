@@ -82,7 +82,7 @@ async function generateWithFallback(options) {
     if (!fallback || fallback === primary || !isModelUnavailableError(err)) throw err;
     // Solo se registran nombres de modelo, nunca la API Key.
     const reason = err instanceof GeminiTimeoutError ? 'sin respuesta a tiempo' : '503';
-    console.warn(`⚠️  Gemini "${primary}" no disponible (${reason}); se reintenta con "${fallback}".`);
+    console.warn(`[AVISO] Gemini "${primary}" no disponible (${reason}); se reintenta con "${fallback}".`);
     return requestModel(fallback, options);
   }
 }
